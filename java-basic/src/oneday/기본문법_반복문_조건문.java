@@ -1,3 +1,5 @@
+package oneday;
+
 public class 기본문법_반복문_조건문 {
     /*
     예전에는 상황에 따라 for문이나 while문을 사용하기는 했으나
@@ -17,7 +19,7 @@ public class 기본문법_반복문_조건문 {
         // int[] 공간이름   특정 공간이름에는 숫자로만 이루어진 데이터들이 나열되어 있다.
         // 배열 = Array를 기반으로 ArrayList와 같은 성능 좋은 배열 계열 존재
         // 실무적으로 ArrayList를 대부분 많이 사용
-        // int[] 숫자들 = {1, 2, 3, 4, 5};
+        int[] 숫자들 = {1, 2, 3, 4, 5};
         for (int n:숫자들){
             System.out.println(n * 5);
         }

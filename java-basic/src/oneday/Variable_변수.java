@@ -1,3 +1,5 @@
+package oneday;
+
 public class Variable_변수 {
     // 변수 = 데이터를 담는 공간의 명칭
     /*

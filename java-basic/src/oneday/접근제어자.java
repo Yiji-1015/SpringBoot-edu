@@ -1,3 +1,5 @@
+package oneday;
+
 /*
 자바에서는 class 명칭을 다수 작성할 수 있다.
 한 자바 파일에 class 여러 개 작성은 가능하지만
@@ -10,7 +12,7 @@ public class 접근제어자 {
     접근 제어자(Access Modifier)
     클래스, 변수, 매서드에 누가 접근할 수 있는가를 제한하는 키워드
 
-    접근제어자   같은 클래스  같은 패키지  자식 클래스  전체
+    oneday.접근제어자   같은 클래스  같은 패키지  자식 클래스  전체
     public          O          O          O       O
     protected       O          O          O       X
     (default)       O          O          X       X

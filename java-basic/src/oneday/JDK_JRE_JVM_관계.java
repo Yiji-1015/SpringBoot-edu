@@ -1,4 +1,4 @@
-/*
+package oneday;/*
 JDK / JRE / JVM
 - 자바를 실행 / 개발하는 도구 구조
 - JDK : Java Development Kit  = 자바 개발 도구함

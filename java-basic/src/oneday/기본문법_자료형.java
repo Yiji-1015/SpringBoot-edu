@@ -1,3 +1,5 @@
+package oneday;
+
 public class 기본문법_자료형 {
 
     /*

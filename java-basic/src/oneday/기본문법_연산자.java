@@ -1,3 +1,5 @@
+package oneday;
+
 public class 기본문법_연산자 {
     // main 엔터 > 인텔리제이에서 자동으로 메인 기능 만들어 줌
     public static void main(String[] args) {
