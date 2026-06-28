@@ -7,14 +7,11 @@
 package com.example.blog_website.model.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
 /*
 lombok이라는 라이브러리에서 위 방법은 특정 도구들을 하나하나 가져와서 현재 .java 파일에서 사용하겠다.
  */
 
-import jakarta.persistence.Id;
 import lombok.*;
 
 @Entity
@@ -22,8 +19,23 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+
+    /*
+    import jakarta.persistence.Table;
+    javax -> jakarta로 변경
+    java에서 DB를 다루기 위해 만든 JPA 표준 규칙 모음
+    JPA (JAVA Persistence API) = Java에서 DB를 객체로 다루는 표준 방법
+
+    실제 구현은 Hibernate 담당
+    */
+
+@Table(name="posts") // DataBase를 생성할 때 table 명칭을 posts로 만들 수 있다.
+    // 데이터베이스에서 table 명칭의 경우 복수
+    // java에서 객체를 생성할 때 작성하는 class 파일명칭 단수
+    // 데이터베이스는 데이터를 1개 이상 담고 있기 때문
+    // java의 경우 각 데이터별로 객체를 한 번씩 사용하기 때문에 단수
 public class Post {
-//    만약 위에 @Getter @Setter 등 구문을 작성할 수 있는 lombok이 없으면 /**/ 안에 있는 코드를 개발자가 매번 직접 작성해야 함
+    // 만약 위에 @Getter @Setter 등 구문을 작성할 수 있는 lombok이 없으면 /**/ 안에 있는 코드를 개발자가 매번 직접 작성해야 함
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
