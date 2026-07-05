@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: mybatis_blog-website
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console # Database 전체 구조 확인 가능 api
+  sql:
+    init:
+       mode: always # 스프링부트가 시작할 때 schema.sql이나 data.sql같은 SQL 초기화 스크립트를 실행할지말지, 언제 실행할지 정하는 설정
+             always = DB 종류와 상관없이 항상 실행
+             embedded = H2, HSQLDB 같은 내장 메모리 DB일 때만 실행 (회사 SQL에 영향을 주지 않는 DB에서남 실행)
+                        default값
+             never    = 절대 실행 안 함
+  mybatis:
+    mapper-locations: classpath:mapper/*.xml
+    # classpath src/main/resources의 줄임말
+    # classpath:mapper/*xml
+    #src/main/resources/mapper 폴더 안에 들어있는 모든 xml 확장자 파일을 인식
+    configuration:
+      map-underscore-to-camel-case: true
+      # DB컬럼이럼(스네이크케이스): 자바 필드이름(카멜케이스)를 자동으로 변환해서 사용하겠다 설정
+      # DB컬럼이름은 대소문자 구분을 못 하기 때문에 스네이크 케이스로 컬럼명칭을 지정
+      # post_title과 같이 많이 표기
+      # 자바 필드는 보통 카멜케이스로 많이 작성
+      # post_title == postTitle과 같이 서로 같은 컬럼이름을 바라본다 자동 변환 설정을 해주겠다 한 것
+
+로그
+- 프로그램이 실행되면서 어떤 일이 일어났는지 시간 순서대로 회사 서버에 남기는 기록을 실시간 파일로 저장
+- 프로그램은 눈에 안 보이게 계속 실행되는데, 어떤 문제가 생기면 지금 이 순간 뭐가 잘못됐는지 눈으로 볼 방법이 없음
+
+로그 레벨
+trace < debug < info < warning < error
+레벨을 debug로 주면 debug 이상이 다 출력되고
+      info 로 주면 trace debug는 무시된 채 info 이상만 보임
+
+logging:
+  level:
+    root: info # 전체 프로젝트에서 기본 로그 레벨 값 설정
+                root는 프로젝트 전체에 적용되는 최상위 기본 설정
+                info 레벨 이상만 출력하겠다는 뜻
+    com.project.mybatis_blogwebsite: debug
+                # 내가 작성한 프로젝트 패키지만 따로 debug 레벨로
+    org.mybatis: debug
+                # MyBatis 라이브러리 자체의 내부 동작로그를 debug 켬
+                Mapper가 잘 스캔되었는지, 어떤 SQL이 실행준비중인지 볼 수 있음
+    org.springframework.jdbc: debug
+                # JAVA - SQL 연결관련 로그를 확인하기 위해 설정
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %=5level %logger{36} %msg%n"
+    콘솔에 로그가 출력되는 형식 지정
+    "%d{yyyy-MM-dd HH:mm:ss} 숫자형태로 2026-07-05 11:52:32초와 같이 표기
+    [%thread] 이 로그를 실행한 스레드 이름
+    %=5level 로그 레벨을 왼쪽 정렬로 5칸 확보해서 표시
+    %logger{36} 로그를 찍은 클래스 경로 이름 최대 36자까지만 표시
+    %msg 실제 로그 내용 메시지 표기
+  file:
+    name: logs/app.log
+    logs 라는 폴더 안에 app.log 라는 파일 명칭으로 저장
+    콘솔창에 나오는 실시간 흐름을 파일로 저장

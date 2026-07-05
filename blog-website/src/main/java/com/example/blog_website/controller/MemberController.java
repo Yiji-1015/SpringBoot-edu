@@ -1,11 +1,11 @@
 package com.example.blog_website.controller;
 
-import ch.qos.logback.core.model.Model;
 import com.example.blog_website.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.ui.Model;
 
 @Controller
 @RequiredArgsConstructor
@@ -25,5 +25,6 @@ public class MemberController {
     @GetMapping("/members")
     public String 유저리스트(Model model){
         model.addAttribute("members", memberService.전체회원목록());
+        return "memberList";
     }
 }

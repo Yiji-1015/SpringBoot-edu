@@ -1,0 +1,17 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <table border="1" cellpadding="10">
+        <tbody>
+        <thead>
+            <tr>
+            </tr>
+        </thead>
+        </tbody>
+        <tr th:each="p: ${posts}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.content}"></td>
+        </tr>
+    </table>
+</body>
+</html>
