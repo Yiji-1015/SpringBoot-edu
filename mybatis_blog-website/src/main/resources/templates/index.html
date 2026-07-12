@@ -1,17 +1,51 @@
+<!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 목록</title>
+</head>
 <body>
+
+    <h1>게시글 목록</h1>
+
+    <a href="/posts/new">
+        <button type="button">새 글쓰기</button>
+    </a>
+
+    <br><br>
+
     <table border="1" cellpadding="10">
-        <tbody>
         <thead>
             <tr>
+                <th>ID</th>
+                <th>제목</th>
+                <th>내용</th>
+                <th>수정</th>
+                <th>삭제</th>
             </tr>
         </thead>
+
+        <tbody>
+            <tr th:each="p : ${posts}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.title}"></td>
+                <td th:text="${p.content}"></td>
+
+                <td>
+                    <a th:href="@{/posts/${p.id}/edit}">
+                        <button type="button">수정하기</button>
+                    </a>
+                </td>
+
+                <td>
+                    <form th:action="@{/posts/{id}/delete(id=${p.id})}"
+                          method="post">
+                        <button type="submit">삭제하기</button>
+                    </form>
+                </td>
+            </tr>
         </tbody>
-        <tr th:each="p: ${posts}">
-            <td th:text="${p.id}"></td>
-            <td th:text="${p.title}"></td>
-            <td th:text="${p.content}"></td>
-        </tr>
     </table>
+
 </body>
 </html>

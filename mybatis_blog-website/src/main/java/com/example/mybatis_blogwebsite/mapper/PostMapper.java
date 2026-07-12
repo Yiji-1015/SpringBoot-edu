@@ -7,7 +7,29 @@ import java.util.List;
 @Mapper
 public interface PostMapper {
     List<Post> 모두조회();
+
+    /*
+    글쓰기 등록 기능
+    파라미터로 받은 post 객체의 title, content 값을 posts 테이블에 저장
+    id는 db에서 autoincrement로 자동 생성되기 때문에 따로 넘겨주지 않음
+
+    <insert id="글쓰기" useGeneratedKeys="true" keyProperty="id"> 설정을 xml에ㅓ 해주면
+    insert 후 자동 생성된 id 값을 post.id에 다시 채워서 사용할 수 있다.
+
+     */
+
+    // 게시글 작성
+    void 글쓰기(Post post);
+
+    // 게시글 수정
+    void 수정하기(Post post);
+
+    // 게시글 삭제
+    void 삭제하기(Long id);
+
+    Post 아이디조회(Long id);
 }
+
     /*
     <mapper
         namespace="com.project.mybatis_blogwebsite.mapper.PostMapper">

@@ -6,7 +6,8 @@ spring:
     driver-class-name: org.sqlite.JDBC
   sql:
     init:
-      mode: always #이 문장이 존재하면 resource내에 있는 sql을 읽어 자동으로 table 생성~ data 추가 수정 삭제 기재되어있는 sql 코드를 자동으로 실햄
+      mode: never #이 문장이 존재하면 resource내에 있는 sql을 읽어 자동으로 table 생성~ data 추가 수정 삭제 기재되어있는 sql 코드를 자동으로 실햄
+      # posts 테이블의 데이터를 매번 초기화 하는 상태
 mybatis:
   mapper-locations: classpath:mapper/*.xml
   configuration:

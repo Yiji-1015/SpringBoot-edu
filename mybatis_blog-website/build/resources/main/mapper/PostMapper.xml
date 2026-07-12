@@ -3,13 +3,66 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.example.mybatis_blogwebsite.mapper.UserMapper">
+<mapper namespace="com.example.mybatis_blogwebsite.mapper.PostMapper">
 
-    <select id="유저전체">
-        SELECT * FROM users
+    <select id="모두조회"
+            resultType="com.example.mybatis_blogwebsite.dto.Post">
+        SELECT * FROM posts
+    </select>
+
+    <insert id="글쓰기"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO posts (title, content)
+        VALUES (#{title}, #{content})
+    </insert>
+
+
+    <update id="수정하기">
+        UPDATE posts
+        SET title=#{title},
+            content=#{content}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="삭제하기">
+        DELETE
+        FROM posts
+        WHERE id=#{id}
+    </delete>
+
+    <select id="아이디조회">
+        SELECT *
+        FROM posts
+        WHERE id = #{id}
     </select>
 
 </mapper>
+
+
+    <!--
+    userGeneratedKeys
+    - DB가 자동으로 만들어준 키(id) 값을 MyBatis에게 전달하겠다
+    KeyProperty
+    - DB에서 자동으로 만들어준 순번 키 값을 어디에 넣어줄지 정하는 속성
+    게시물을 추가할 때
+    CREATE TABLE IF NOT EXISTS posts(
+    id  INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    id는 알아서 들어간 데이터 순번에 맞춰 번호를 자동으로 증가시키겠다 설정
+    myBatis 는 데이터 하나가 들어갈 예정이다 알림
+    db는 알아서 준비된 순번을 mybatis로 전달하고,
+    mybatis는 그 번호를 보유한 채 html > controller > service 순서로 전달받은 SQL 저장
+
+    자동으로
+    INSERT INTO posts (title, content)
+    VALUES (#{title}, #{content})
+
+        자바에서 설정한 변수이름은 #{자바에서_설정한_변수이름}과 같이 표기하여 사용
+        자바에서 keyword="소비자가 작성한 검색어"를 전달받으면
+        검삭기능과 관련된 sql where에서는 keyword라는 명칭으로 검색을 시작한다.
+    -->
+
 
 <!--
 <?xml version="1.0" encoding="UTF-8" ?>

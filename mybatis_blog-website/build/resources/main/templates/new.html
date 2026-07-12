@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>새 글쓰기</title>
+</head>
+<body>
+    <form action="/api/posts/new" method="post">
+     <!--
+     form 태그 = 폼 내부에 작성한 데이터를 어딘가에 제출할 때 사용
+     action = 소비자가 작성한 데이터를 제출하는 장소(=경로)
+     method =
+        get = 데이터가 주소창에 그대로 노출됨
+              비밀번호, 글 내용처럼 중요한 데이터를 작성할 때는 사용 금지
+              북마크/검색/필터링처럼 조회할 때 주로 사용
+        post = 글쓰기, 회원가입, 로그인처럼 서버에 새롭고 중요한 데이터를 생성 / 변경할 때 사용
+     <form action="/api/posts/new" method="post">
+     과 같이 enctype에서 암것도 지정되지 않으면 텍스트만 제출 가능
+     enctype="multipart/form-data"
+     지정되어 있으면 텍스트/파일/이미지/비디오 등 파일 제출 가능
+     -->
+        <div>
+            <label for="title">제목</label>
+            <input type="text" id="title" name="title" required>
+            <!--
+            제목을 클릭하면 제목 옆에 있는 네모 칸에 제목을 작성할 수 있다
+
+            id는 javascript에서 기능을 연결할 때 사용하는 명칭
+            name은 form 태그에서 데이터를 controller로 전달할 때 어떤 데이터인지 표기하는 키 명칭으로 사용
+
+            name = "content"
+            오늘 날씨 좋네요~^^ 라고 소비자가 글 작성
+            controller = /api/posts/new 로 데이터를 들고 갈 때
+            content:"오늘 날씨 좋네요~^^"와 같은 형태로 자바에 데이터 전달
+            -->
+        </div>
+        <br>
+        <label>내용:
+            <br>
+            <textarea id="content"
+                      name="content"
+                      rows="8"
+                      cols="50"
+                      required>
+
+            </textarea>
+        </label>
+        <br>
+        <input type="text">
+        <br>
+        <button>저장하기</button>
+    </form>
+</body>
+</html>

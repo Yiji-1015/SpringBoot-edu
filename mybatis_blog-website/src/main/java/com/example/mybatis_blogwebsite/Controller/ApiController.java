@@ -4,6 +4,7 @@ import com.example.mybatis_blogwebsite.dto.Post;
 import com.example.mybatis_blogwebsite.service.PostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,5 +31,16 @@ public class ApiController {
     public List<Post> apiGetAllPosts() {
         return postService.모두조회();
     }
+    /*
+    <form action="/api/posts/new" method="post">
+    @RequestMapping("api/posts")
+    form에서 데이터 저장하겠다 지정한 주소를 확인하고, 어노테이션으로 @RequestMapping이 존재한다면
+    내부컨트롤러는 모두 다 기본적으로 맨 앞에 @RequestMapping으로 지정한 경로가 설정
+     */
 
+    @PostMapping
+    public String 글자저장기능 (Post post){
+        postService.글쓰기(post);
+        return "저장된 것을 백엔드가 확인한다.";
+    }
 }
