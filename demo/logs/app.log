@@ -1,34 +1,20 @@
-2026-07-12T16:19:45.640+09:00  INFO 1088 --- [demo] [restartedMain] com.example.demo.DemoApplication         : Starting DemoApplication using Java 21.0.11 with PID 1088 (C:\Users\tj\Desktop\java-workspace\demo\target\classes started by tj in C:\Users\tj\Desktop\java-workspace\demo)
-2026-07-12T16:19:45.642+09:00  INFO 1088 --- [demo] [restartedMain] com.example.demo.DemoApplication         : No active profile set, falling back to 1 default profile: "default"
-2026-07-12T16:19:45.689+09:00  INFO 1088 --- [demo] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-07-12T16:19:45.689+09:00  INFO 1088 --- [demo] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-07-12T16:19:46.278+09:00 DEBUG 1088 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Searching for mappers annotated with @Mapper
-2026-07-12T16:19:46.278+09:00 DEBUG 1088 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Using auto-configuration base package 'com.example.demo'
-2026-07-12T16:19:46.426+09:00  WARN 1088 --- [demo] [restartedMain] o.m.s.mapper.ClassPathMapperScanner      : No MyBatis mapper was found in '[com.example.demo]' package. Please check your configuration.
-2026-07-12T16:19:46.770+09:00  INFO 1088 --- [demo] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-2026-07-12T16:19:46.788+09:00  INFO 1088 --- [demo] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-07-12T16:19:46.788+09:00  INFO 1088 --- [demo] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-07-12T16:19:46.830+09:00  INFO 1088 --- [demo] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-07-12T16:19:46.830+09:00  INFO 1088 --- [demo] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1140 ms
-2026-07-12T16:19:46.943+09:00  INFO 1088 --- [demo] [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
-2026-07-12T16:19:47.203+09:00 DEBUG 1088 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Not found configuration for registering mapper bean using @MapperScan, MapperFactoryBean and MapperScannerConfigurer.
-2026-07-12T16:19:47.265+09:00 DEBUG 1088 --- [demo] [restartedMain] o.mybatis.spring.SqlSessionFactoryBean   : Property 'mapperLocations' was not specified.
-2026-07-12T16:19:47.368+09:00  WARN 1088 --- [demo] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : Unable to start LiveReload server
-2026-07-12T16:19:47.395+09:00  WARN 1088 --- [demo] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
-2026-07-12T16:19:47.413+09:00  INFO 1088 --- [demo] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-07-12T16:19:47.434+09:00 ERROR 1088 --- [demo] [restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
-
-***************************
-APPLICATION FAILED TO START
-***************************
-
-Description:
-
-Web server failed to start. Port 8080 was already in use.
-
-Action:
-
-Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
-
+2026-07-26T10:23:05.009+09:00  INFO 7672 --- [demo] [restartedMain] com.example.demo.DemoApplication         : Starting DemoApplication using Java 21.0.11 with PID 7672 (C:\Users\tj\Desktop\java-workspace\demo\target\classes started by tj in C:\Users\tj\Desktop\java-workspace\demo)
+2026-07-26T10:23:05.014+09:00  INFO 7672 --- [demo] [restartedMain] com.example.demo.DemoApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-07-26T10:23:05.065+09:00  INFO 7672 --- [demo] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-07-26T10:23:05.066+09:00  INFO 7672 --- [demo] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-07-26T10:23:05.686+09:00 DEBUG 7672 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Searching for mappers annotated with @Mapper
+2026-07-26T10:23:05.687+09:00 DEBUG 7672 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Using auto-configuration base package 'com.example.demo'
+2026-07-26T10:23:05.835+09:00  WARN 7672 --- [demo] [restartedMain] o.m.s.mapper.ClassPathMapperScanner      : No MyBatis mapper was found in '[com.example.demo]' package. Please check your configuration.
+2026-07-26T10:23:06.209+09:00  INFO 7672 --- [demo] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-07-26T10:23:06.228+09:00  INFO 7672 --- [demo] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-07-26T10:23:06.228+09:00  INFO 7672 --- [demo] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-07-26T10:23:06.276+09:00  INFO 7672 --- [demo] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-07-26T10:23:06.277+09:00  INFO 7672 --- [demo] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1210 ms
+2026-07-26T10:23:06.403+09:00  INFO 7672 --- [demo] [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-07-26T10:23:06.689+09:00 DEBUG 7672 --- [demo] [restartedMain] o.m.s.b.a.MybatisAutoConfiguration       : Not found configuration for registering mapper bean using @MapperScan, MapperFactoryBean and MapperScannerConfigurer.
+2026-07-26T10:23:06.761+09:00 DEBUG 7672 --- [demo] [restartedMain] o.mybatis.spring.SqlSessionFactoryBean   : Property 'mapperLocations' was not specified.
+2026-07-26T10:23:06.867+09:00  INFO 7672 --- [demo] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-07-26T10:23:06.911+09:00  INFO 7672 --- [demo] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-07-26T10:23:06.923+09:00  INFO 7672 --- [demo] [restartedMain] com.example.demo.DemoApplication         : Started DemoApplication in 2.421 seconds (process running for 6.13)
+2026-07-26T10:35:25.446+09:00  INFO 7672 --- [demo] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-07-26T10:35:25.451+09:00  INFO 7672 --- [demo] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
