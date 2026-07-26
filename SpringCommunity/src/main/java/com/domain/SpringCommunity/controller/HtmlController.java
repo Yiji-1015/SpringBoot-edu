@@ -9,6 +9,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 /*
 @Controller 나 @RestController 의 경우
@@ -56,10 +58,11 @@ public class HtmlController {
     }
 
     @PostMapping("/signup")
-    public String signup(Member member) {
-        memberService.회원가입기능(member);
-        return "redirect:/login";
-    }
+    public String signup(Member member,
+                         @RequestParam(value = "profileImgFile", required = false)
+                         MultipartFile profileImgFile) {
+        memberService.회원가입기능(member, profileImgFile);
+        return "redirect:/login";    }
 
     // 오늘은 session 으로만 작업
     // 다음주에 cookies session 으로 작업
@@ -85,6 +88,9 @@ public class HtmlController {
         // 아이디 비밀번호가 존재한다면 세션에 로그인한 회원 정보 저장
         // 비밀번호는 굳이 저장하지 않아도 된다.
         session.setAttribute("loginMember", loginMember);
+        // 로그인 세션(쿠키)의 유효시간을 30분으로 지정
+        // 브라우저에 발급되는 JSESSIONID 쿠키가 30분간 활동 없으면 자동 만료처리
+        session.setMaxInactiveInterval(60 * 30);
         return "redirect:/";
     }
 
@@ -142,4 +148,18 @@ public class HtmlController {
 
 
      */
+
+    @GetMapping("/mypage")
+    public String mypageHtml(HttpSession session) {
+        // TODO 1: 세션에서 loginMember 꺼내기
+        // Member loginMember = (Member) session.getAttribute("loginMember");
+
+        // TODO 2: 로그인 안 되어있으면(null) "/login"으로 리다이렉트
+        // if (loginMember == null) return "redirect:/login";
+
+        // 로그인 되어있으면 그냥 화면(mypage.html)만 보여주면 됨
+        // (세션에 이미 loginMember가 있으니, html에서 ${session.loginMember} 로 바로 접근 가능)
+        return "mypage";
+    }
+
 }

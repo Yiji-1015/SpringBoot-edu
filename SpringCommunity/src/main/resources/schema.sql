@@ -7,5 +7,8 @@ DROP TABLE IF EXISTS member;
 CREATE TABLE member (
     id VARCHAR(50) PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
-    password VARCHAR(200) NOT NULL
+    password VARCHAR(200) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    profile_image TEXT
 )
+-- 이미지파일을 DB에 저장하는 게 아니라, 지정된 파일명만 문자열로 저장하는 방식

@@ -1,22 +1,96 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>메인페이지</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- 우리가 만든 CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
 </head>
+
 <body>
-    <h1>메인페이지</h1>
-    <!-- 세션에 loginMember 가있으면 로그인 상태로 판단 -->
-    <div th:if="${session.loginMember} != null">
-        <p th:text="${session.loginMember.name} + '님 반갑습니다.'"></p>
-        <a href="/logout">로그아웃</a>
+
+    <!-- 공통 header 가져오기 -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+
+    <div class="container main-container">
+
+        <div class="content-card text-center">
+
+            <h1 class="mb-4">
+                메인페이지
+            </h1>
+
+
+            <!-- 로그인 상태 -->
+
+            <div th:if="${session.loginMember != null}">
+
+                <img th:if="${session.loginMember.profileImage != null}"
+                     th:src="@{/uploads/{filename}
+                 (filename=${session.loginMember.profileImage})}"
+                     class="profile-image-small"
+                     alt="프로필 이미지">
+
+
+                <p class="welcome-text"
+                   th:text="${session.loginMember.name} + '님 반갑습니다.'">
+                </p>
+
+
+                <a href="/mypage"
+                   class="btn btn-primary mt-3">
+                    마이페이지
+                </a>
+
+            </div>
+
+
+            <!-- 비로그인 상태 -->
+
+            <div th:unless="${session.loginMember != null}">
+
+                <p class="text-secondary mb-4">
+                    서비스를 이용하려면 로그인해주세요.
+                </p>
+
+                <div class="d-flex justify-content-center gap-2">
+
+                    <a href="/login"
+                       class="btn btn-primary">
+                        로그인
+                    </a>
+
+                    <a href="/signup"
+                       class="btn btn-outline-primary">
+                        회원가입
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-    <!-- unless = else 와 같은 기능으로
-    thymeleaf 에서는 else 대신
-    unless 라는 표기법을 사용한다. -->
-    <div th:unless="${session.loginMember} != null">
-        <a href="/login">로그인</a>
-        <a href="/signup">회원가입</a>
-    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
 </body>
 </html>
